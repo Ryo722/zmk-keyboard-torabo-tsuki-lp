@@ -16,8 +16,10 @@ config INPUT
 config ZMK_MOUSE
     default y
 
-# Issue #27: the host-side P-256 (TinyCrypt) work runs on the Bluetooth long workqueue, whose hidden
-# default is 1300 bytes with no stack guard (HW_STACK_PROTECTION is off), so an overflow is silent.
+# Issue #27: raised from the hidden default (1300) as a precaution, NOT a confirmed fix. With 1300 the M2
+# failed every first pairing at the DHKey check (SMP 0x0B) in one boot (3 of 3); with 4096 the first
+# pairing in the next boot succeeded. A static -fcallgraph-info estimate puts the P-256 path at about
+# 0.8 KB and the f5/f6 path at about 0.7 KB, so a stack overflow is not supported. Cause unconfirmed.
 config BT_LONG_WQ_STACK_SIZE
     default 4096
  

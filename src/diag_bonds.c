@@ -17,13 +17,18 @@ static void bond_cb(const struct bt_bond_info *info, void *user_data) {
     char addr[BT_ADDR_LE_STR_LEN];
 
     bt_addr_le_to_str(&info->addr, addr, sizeof(addr));
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
     LOG_INF("DIAG bond[%d] %s profile_slot=%d", *n, addr, zmk_ble_profile_index(&info->addr));
+#else
+    LOG_INF("DIAG bond[%d] %s", *n, addr);
+#endif
     (*n)++;
 }
 
 static void dump_bonds(const char *why) {
     int n = 0;
 
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
     LOG_INF("DIAG --- %s: active_profile=%d", why, zmk_ble_active_profile_index());
     for (int i = 0; i < ZMK_BLE_PROFILE_COUNT; i++) {
         char addr[BT_ADDR_LE_STR_LEN];
@@ -31,6 +36,9 @@ static void dump_bonds(const char *why) {
         bt_addr_le_to_str(zmk_ble_profile_address(i), addr, sizeof(addr));
         LOG_INF("DIAG profile[%d] -> %s", i, addr);
     }
+#else
+    LOG_INF("DIAG --- %s (split peripheral, no host profiles)", why);
+#endif
     bt_foreach_bond(BT_ID_DEFAULT, bond_cb, &n);
     LOG_INF("DIAG stored bonds: %d", n);
 }
