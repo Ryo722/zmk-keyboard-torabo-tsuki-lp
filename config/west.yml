@@ -15,17 +15,18 @@ manifest:
       revision: v0.2
     - name: zmk-feature-status-led
       remote: sekigon-gonnoc
-      revision: main
+      revision: df1e324082c23c748c9ac377a9204535a470b734  # pinned to the commit current at the last master build (2026-04-22); was main
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
-      revision: torabo-tsuki
+      revision: 0e1835c57f88d215ce401b6d0901f361629621fc  # pinned to the commit current at the last master build (2026-04-22); was torabo-tsuki
     - name: zmk-driver-iqs7211e
       remote: sekigon-gonnoc
+      revision: 436d3c42172abf812ec104521f29384fc02fc50e  # pinned (default branch head as of 2026-03-27)
     - name: zmk-feature-cdc-acm-bootloader-trigger
       remote: sekigon-gonnoc
       revision: v0.2
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
-      revision: main
+      revision: aa5b958ec6497f6057a1dfce5e731396aaf88374  # pinned to the commit current at the last master build (2026-04-22); was main
   self:
     path: config

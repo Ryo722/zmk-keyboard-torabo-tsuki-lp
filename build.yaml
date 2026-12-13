@@ -1,27 +1,34 @@
+# Branch fw/m2-pairing-diag: M2 pairing investigation (Issue #27, private openclaw-ops).
+# All variants share the dependency pins in config/west.yml. Right half = split central.
 include:
-  - board: bmp_boost
-    shield: torabo_tsuki_lp_left
-    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener"
-    artifact-name: torabo_tsuki_lp_left_central
-  - board: bmp_boost
-    shield: torabo_tsuki_lp_right
-    snippet: studio-rpc-usb-uart
-    artifact-name: torabo_tsuki_lp_right_peripheral
-  - board: bmp_boost
-    shield: torabo_tsuki_lp_left
-    snippet: studio-rpc-usb-uart
-    artifact-name: torabo_tsuki_lp_left_peripheral
+  # Control: same configuration as master (095162b), pinned dependencies.
   - board: bmp_boost
     shield: torabo_tsuki_lp_right
     snippet: "studio-rpc-usb-uart split-central input-trackball input-listener"
-    artifact-name: torabo_tsuki_lp_right_central
-  - board: bmp_boost
-    shield: torabo_tsuki_lp_left
-    snippet: "studio-rpc-usb-uart input-trackball input-split"
-    artifact-name: torabo_tsuki_lp_double_ball_left_peripheral
+    artifact-name: right_central_base
+  # Diagnostic: USB log port + BT SMP/keys/settings debug + bond table dump (src/diag_bonds.c).
   - board: bmp_boost
     shield: torabo_tsuki_lp_right
-    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener input-split-listener"
-    artifact-name: torabo_tsuki_lp_double_ball_right_central
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener zmk-usb-logging"
+    cmake-args: -DCONFIG_BT_DEBUG_SMP=y -DCONFIG_BT_DEBUG_KEYS=y -DCONFIG_BT_DEBUG_SETTINGS=y
+    artifact-name: right_central_diag
+  # Candidate fix: allow re-pairing over an old unauthenticated bond (keeps Just Works, no passkey).
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener"
+    cmake-args: -DCONFIG_BT_SMP_ALLOW_UNAUTH_OVERWRITE=y -DCONFIG_ZMK_BLE_PASSKEY_ENTRY=n
+    artifact-name: right_central_overwrite
+  # Candidate fix with logging, to observe it.
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener zmk-usb-logging"
+    cmake-args: -DCONFIG_BT_SMP_ALLOW_UNAUTH_OVERWRITE=y -DCONFIG_ZMK_BLE_PASSKEY_ENTRY=n -DCONFIG_BT_DEBUG_SMP=y -DCONFIG_BT_DEBUG_KEYS=y -DCONFIG_BT_DEBUG_SETTINGS=y
+    artifact-name: right_central_overwrite_diag
+  # Needed if all settings are wiped and the pair must be re-flashed.
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_left
+    snippet: studio-rpc-usb-uart
+    artifact-name: left_peripheral_base
   - board: bmp_boost
     shield: settings_reset
+    artifact-name: settings_reset
