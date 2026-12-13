@@ -15,7 +15,7 @@ manifest:
       revision: v0.2
     - name: zmk-feature-status-led
       remote: sekigon-gonnoc
-      revision: df1e324082c23c748c9ac377a9204535a470b734  # pinned to the commit current at the last master build (2026-04-22); was main
+      revision: 6ad3fc6d5e673ced58478a1ea6bcf5cfb68cc959  # status-led main as of 2026-12-13 (was df1e324 from 2025-06-25)
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
       revision: 0e1835c57f88d215ce401b6d0901f361629621fc  # pinned to the commit current at the last master build (2026-04-22); was torabo-tsuki
@@ -27,6 +27,6 @@ manifest:
       revision: v0.2
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
-      revision: aa5b958ec6497f6057a1dfce5e731396aaf88374  # pinned to the commit current at the last master build (2026-04-22); was main
+      revision: 43fa56fb7d1e065393e926b6caa0ea02cb86eca7  # non-lipo main as of 2026-12-13 (was aa5b958 from 2025-04-02)
   self:
     path: config
