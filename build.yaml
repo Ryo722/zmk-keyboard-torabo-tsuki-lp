@@ -1,34 +1,25 @@
-# Branch fw/m2-pairing-diag: M2 pairing investigation (Issue #27, private openclaw-ops).
-# All variants share the dependency pins in config/west.yml. Right half = split central.
+# Branch fw/m2-pairing-diag (Issue #27, private openclaw-ops). Right half = split central.
+# Dependencies are pinned in config/west.yml to the commits current at the last master build.
 include:
-  # Control: same configuration as master (095162b), pinned dependencies.
-  - board: bmp_boost
-    shield: torabo_tsuki_lp_right
-    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener"
-    artifact-name: right_central_base
-  # Diagnostic: USB log port + BT SMP/keys/settings debug + bond table dump (src/diag_bonds.c).
-  - board: bmp_boost
-    shield: torabo_tsuki_lp_right
-    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener zmk-usb-logging"
-    cmake-args: -DCONFIG_BT_DEBUG_SMP=y -DCONFIG_BT_DEBUG_KEYS=y -DCONFIG_BT_DEBUG_SETTINGS=y
-    artifact-name: right_central_diag
-  # Candidate fix: allow re-pairing over an old unauthenticated bond (keeps Just Works, no passkey).
+  # Right half (USB side, central). Allows re-pairing a host over its own stale, unauthenticated bond
+  # (a host that forgot the keyboard can pair again without BT_CLR, which is no longer in the keymap);
+  # Just Works stays, no passkey entry.
   - board: bmp_boost
     shield: torabo_tsuki_lp_right
     snippet: "studio-rpc-usb-uart split-central input-trackball input-listener"
     cmake-args: -DCONFIG_BT_SMP_ALLOW_UNAUTH_OVERWRITE=y -DCONFIG_ZMK_BLE_PASSKEY_ENTRY=n
-    artifact-name: right_central_overwrite
-  # Candidate fix with logging, to observe it.
+    artifact-name: right_central
+  # Same, plus USB log port, Bluetooth debug logs and the bond-table dump (src/diag_bonds.c).
   - board: bmp_boost
     shield: torabo_tsuki_lp_right
     snippet: "studio-rpc-usb-uart split-central input-trackball input-listener zmk-usb-logging"
     cmake-args: -DCONFIG_BT_SMP_ALLOW_UNAUTH_OVERWRITE=y -DCONFIG_ZMK_BLE_PASSKEY_ENTRY=n -DCONFIG_BT_DEBUG_SMP=y -DCONFIG_BT_DEBUG_KEYS=y -DCONFIG_BT_DEBUG_SETTINGS=y
-    artifact-name: right_central_overwrite_diag
-  # Needed if all settings are wiped and the pair must be re-flashed.
+    artifact-name: right_central_diag
   - board: bmp_boost
     shield: torabo_tsuki_lp_left
     snippet: studio-rpc-usb-uart
-    artifact-name: left_peripheral_base
+    artifact-name: left_peripheral
+  # Wipes all settings (bonds, profiles, Studio overrides). Flash on BOTH halves, then the real firmware.
   - board: bmp_boost
     shield: settings_reset
     artifact-name: settings_reset

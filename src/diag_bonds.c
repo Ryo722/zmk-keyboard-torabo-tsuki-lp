@@ -44,15 +44,20 @@ K_WORK_DELAYABLE_DEFINE(dump_work, dump_work_handler);
 
 static void diag_connected(struct bt_conn *conn, uint8_t err) {
     struct bt_conn_info info;
+    char src[BT_ADDR_LE_STR_LEN];
     char dst[BT_ADDR_LE_STR_LEN];
+    char local[BT_ADDR_LE_STR_LEN];
     char remote[BT_ADDR_LE_STR_LEN];
 
     if (bt_conn_get_info(conn, &info) != 0 || info.type != BT_CONN_TYPE_LE) {
         return;
     }
+    bt_addr_le_to_str(info.le.src, src, sizeof(src));
     bt_addr_le_to_str(info.le.dst, dst, sizeof(dst));
+    bt_addr_le_to_str(info.le.local, local, sizeof(local));
     bt_addr_le_to_str(info.le.remote, remote, sizeof(remote));
-    LOG_INF("DIAG connected err=%u role=%u dst=%s remote=%s", err, info.role, dst, remote);
+    LOG_INF("DIAG connected err=%u role=%u src=%s dst=%s local=%s remote=%s", err, info.role, src,
+            dst, local, remote);
     dump_bonds("on connect");
 }
 
