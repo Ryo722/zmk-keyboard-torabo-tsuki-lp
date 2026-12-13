@@ -29,27 +29,6 @@
         };
     };
 
-    combos {
-        compatible = "zmk,combos";
-
-        changeLang {
-            bindings = <&kp GLOBE>;
-            key-positions = <24 60>;
-        };
-
-        quote {
-            bindings = <&kp SQT>;
-            key-positions = <36 37>;
-            layers = <0>;
-        };
-
-        backSlash {
-            bindings = <&kp BACKSLASH>;
-            key-positions = <23 22>;
-            layers = <0>;
-        };
-    };
-
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
