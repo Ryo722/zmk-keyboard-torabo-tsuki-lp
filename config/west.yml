@@ -28,5 +28,13 @@ manifest:
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
       revision: aa5b958ec6497f6057a1dfce5e731396aaf88374  # pinned to the commit current at the last master build (2026-04-22); was main
+    # Added by upstream (sekigon-gonnoc/zmk-keyboard-torabo-tsuki-lp) for its 4-direction-switch and hires-dial
+    # snippets. Not used by this keymap's builds; pinned by SHA like the other modules.
+    - name: zmk-driver-kscan-4-direction-switch
+      remote: sekigon-gonnoc
+      revision: 2329edb80a589fdf4245b4edace0e9c1d3424b83  # master as of 2026-12-13 (last commit 2026-08-22)
+    - name: zmk-driver-hires-dial
+      remote: sekigon-gonnoc
+      revision: 353a21964a2f6df1de128ca6e71ec63518729ab7  # master as of 2026-12-13 (last commit 2026-09-02)
   self:
     path: config
