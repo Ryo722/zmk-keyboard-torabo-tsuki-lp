@@ -48,7 +48,7 @@
 &trans  &trans               &trans        &trans            &trans              &trans                           &trans            &trans  &trans     &trans     &trans                   &trans
 &trans  &kp Q                &kp W         &kp E             &kp R               &kp T                            &kp Y             &kp U   &kp I      &kp O      &kp P                    &trans
 &none   &hmt LEFT_COMMAND A  &kp S         &kp D             &kp F               &kp G      &mkp LCLK  &mkp RCLK  &kp H             &kp J   &kp K      &kp L      &hmt RIGHT_COMMAND SEMI  &none
-&none   &hmt LEFT_SHIFT Z    &kp X         &kp C             &kp V               &kp B      &kp GRAVE  &trans     &kp N             &kp M   &kp COMMA  &kp DOT    &hmt RIGHT_SHIFT FSLH    &none
+&none   &hmt LEFT_SHIFT Z    &kp X         &kp C             &kp V               &kp B      &kp GRAVE  &mo 5      &kp N             &kp M   &kp COMMA  &kp DOT    &hmt RIGHT_SHIFT FSLH    &none
 &trans  &kp LCTRL            &kp LEFT_ALT  &kp LEFT_COMMAND  &lt_strict 2 SPACE  &lt 1 TAB  &kp BSPC   &kp SPACE  &lt_strict 3 RET  &none   &none      &kp RCTRL  &kp RIGHT_ALT            &none
             >;
         };
@@ -93,6 +93,20 @@
 &trans  &trans        &trans        &trans        &trans        &trans        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans        &trans        &trans        &trans        &trans        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans        &trans        &trans        &trans        &trans        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        // Layer 5 is active only while position 45 (left of N, above the right Space) is held, and is pressed with the left hand.
+        // The letter position is the shortcut: A S = Cmd+A / Cmd+S, Z X C V = Cmd+Z / X / C / V, B = Cmd+Shift+Z (redo),
+        // W / E = previous / next browser tab (Ctrl+Shift+Tab / Ctrl+Tab), T = Cmd+Shift+5 (screenshot menu, 5 sits on T as on Layer1).
+
+        shortcut_layer {
+            bindings = <
+&trans  &trans     &trans            &trans       &trans     &trans          &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans     &kp LC(LS(TAB))   &kp LC(TAB)  &trans     &kp LG(LS(N5))  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LG(A)  &kp LG(S)         &trans       &trans     &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LG(Z)  &kp LG(X)         &kp LG(C)    &kp LG(V)  &kp LG(LS(Z))   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans     &trans            &trans       &trans     &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
