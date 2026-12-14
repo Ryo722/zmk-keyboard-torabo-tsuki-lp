@@ -78,7 +78,7 @@
 &trans  &trans         &trans              &trans            &trans               &trans                   &trans    &trans          &trans          &trans          &trans         &trans
 &trans  &kp ESCAPE     &kp TAB             &msc SCRL_UP      &msc SCRL_RIGHT      &kp END                  &kp HOME  &msc SCRL_LEFT  &msc SCRL_DOWN  &kp UP_ARROW    &kp END        &trans
 &trans  &kp LG(SPACE)  &kp LEFT_SHIFT      &kp LEFT_ARROW    &kp RIGHT            &trans   &trans  &trans  &trans    &mkp MB1        &mkp MB2        &kp DOWN_ARROW  &kp RG(SPACE)  &trans
-&trans  &trans         &kp LC(LEFT_ARROW)  &kp LC(UP_ARROW)  &kp RC(RIGHT_ARROW)  &trans   &trans  &trans  &trans    &mkp MB4        &mkp MB5        &mkp MB5        &trans         &trans
+&trans  &trans         &kp LC(LEFT_ARROW)  &kp LC(UP_ARROW)  &kp RC(RIGHT_ARROW)  &trans   &trans  &trans  &trans    &mkp MB4        &mkp MB5        &trans          &trans         &trans
 &trans  &trans         &trans              &trans            &trans               &trans   &trans  &trans  &trans    &trans          &trans          &trans          &trans         &trans
             >;
         };
