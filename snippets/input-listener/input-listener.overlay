@@ -8,7 +8,8 @@
     //   1. X is multiplied by 0 (no sideways scroll, no pointer movement),
     //   2. Y is divided by 4 (zoom speed; remainders are kept, so slow rolls still add up),
     //   3. Y becomes the scroll wheel. The raw sensor Y is the opposite of the pointer Y that the shield overlay corrects,
-    //      so a ball rolled up gives wheel "up" (+), which macOS Ctrl+scroll treats as zoom in.
+    //      so a ball rolled up gives wheel "up" (+). Whether macOS Ctrl+scroll zooms IN for that depends on the host's
+    //      scroll-direction setting and has not been tested on hardware.
     // To reverse the direction, put <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT> first in the list
     // (needs #include <dt-bindings/zmk/input_transform.h>, already included by the shield overlays).
     // To change the speed, change the 4 (smaller = faster). The layer number must match zoom_layer in the keymap.
