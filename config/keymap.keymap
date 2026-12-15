@@ -5,10 +5,11 @@
 
 / {
     behaviors {
-        // Strict layer tap, used on Return (hold = layer 3: arrows / scroll / clicks) and on the left Space
-        // (hold = layer 2: symbols / F keys). The layer needs a 0.25 s hold, a press within 0.15 s of another
-        // key press is always a tap, and a second press within 0.2 s of a tap is always a tap (double Enter,
-        // repeated Space). Space on the right thumb (59) is a plain key.
+        // Strict layer tap, used on Return (hold = layer 3: arrows / scroll / clicks), on the left Space
+        // (hold = layer 2: symbols / F keys) and on the grave key at position 44 (hold = layer 6: media / zoom).
+        // The layer needs a 0.25 s hold, a press within 0.15 s of another key press is always a tap, and a second
+        // press within 0.2 s of a tap is always a tap (double Enter, repeated Space, three backticks).
+        // Space on the right thumb (59) is a plain key.
 
         lt_strict: strict_layer_tap {
             compatible = "zmk,behavior-hold-tap";
@@ -31,6 +32,19 @@
         };
     };
 
+    macros {
+        // Trackball zoom switch (used on layer 6, position 57). While the key is held: Left Ctrl is pressed first, then
+        // layer 7 is activated (trackball = vertical scroll only, see the "zoom" node in snippets/input-listener/input-listener.overlay).
+        // macOS then zooms the whole screen (System Settings > Accessibility > Zoom > "Use scroll gesture with modifier
+        // keys to zoom", modifier Control). On release the layer goes first, then Ctrl (back to back), so the pointer is
+        // normal again at once; at most one scroll report that is already on its way can reach the host after Ctrl is up.
+        zoom_hold: zoom_hold {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LCTRL &mo 7 &macro_pause_for_release &macro_release &mo 7 &kp LCTRL>;
+        };
+    };
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
@@ -48,7 +62,7 @@
 &trans  &trans               &trans        &trans            &trans              &trans                           &trans            &trans  &trans     &trans     &trans                   &trans
 &trans  &kp Q                &kp W         &kp E             &kp R               &kp T                            &kp Y             &kp U   &kp I      &kp O      &kp P                    &trans
 &none   &hmt LEFT_COMMAND A  &kp S         &kp D             &kp F               &kp G      &mkp LCLK  &mkp RCLK  &kp H             &kp J   &kp K      &kp L      &hmt RIGHT_COMMAND SEMI  &none
-&none   &hmt LEFT_SHIFT Z    &kp X         &kp C             &kp V               &kp B      &kp GRAVE  &mo 5      &kp N             &kp M   &kp COMMA  &kp DOT    &hmt RIGHT_SHIFT FSLH    &none
+&none   &hmt LEFT_SHIFT Z    &kp X         &kp C             &kp V               &kp B      &lt_strict 6 GRAVE  &mo 5      &kp N             &kp M   &kp COMMA  &kp DOT    &hmt RIGHT_SHIFT FSLH    &none
 &trans  &kp LCTRL            &kp LEFT_ALT  &kp LEFT_COMMAND  &lt_strict 2 SPACE  &lt 1 TAB  &kp BSPC   &kp SPACE  &lt_strict 3 RET  &none   &none      &kp RCTRL  &kp RIGHT_ALT            &none
             >;
         };
@@ -107,6 +121,45 @@
 &trans  &kp LG(A)  &kp LG(S)         &trans       &trans     &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp LG(Z)  &kp LG(X)         &kp LG(C)    &kp LG(V)  &kp LG(LS(Z))   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans     &trans            &trans       &trans     &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        // Layer 6 is active only while position 44 (the grave key, left of the shortcut-layer key 45) is held for 0.25 s;
+        // a tap is still the grave key. Right hand only; the left hand stays transparent so Alt / Shift still modify
+        // (Shift+Option+volume = fine steps, Option+brightness = display settings). Unused right-hand keys are &none on purpose:
+        // a stray press must not type a letter while the layer is held.
+        //   Y volume down   U volume up      I mute          O brightness down   P brightness up
+        //   H app zoom out  J app zoom in    K app zoom 100% L (none)            ; play / pause
+        //   N screen zoom out  M screen zoom in  , screen zoom on/off  . (none)   / (none)
+        // App zoom = Cmd + - / = / 0 (browsers, most Mac apps). Screen zoom = Option+Cmd + - / = / 8, which only work after
+        // "Use keyboard shortcuts to zoom" is switched on in System Settings > Accessibility > Zoom.
+        // Position 57 (left thumb rest) is the trackball zoom switch: hold it while layer 6 is held (see zoom_hold).
+
+        media_layer {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                      &trans             &trans             &trans          &trans        &trans            &trans
+&trans  &trans  &trans  &trans  &trans  &trans                      &kp C_VOL_DN       &kp C_VOL_UP       &kp C_MUTE      &kp C_BRI_DN  &kp C_BRI_UP      &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(MINUS)      &kp LG(EQUAL)      &kp LG(N0)      &none         &kp C_PLAY_PAUSE  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LA(LG(MINUS))  &kp LA(LG(EQUAL))  &kp LA(LG(N8))  &none         &none             &trans
+&trans  &trans  &trans  &trans  &trans  &zoom_hold  &trans  &trans  &trans             &trans             &trans          &trans        &trans            &trans
+            >;
+        };
+
+        // Layer 7 exists only while zoom_hold is held. Every key is &none except position 44: Left Ctrl is down, so a stray
+        // key would become Ctrl+key (Ctrl+Space = input source, Ctrl+arrows = Mission Control). Position 44 is &to 0, an
+        // escape back to layer 0 should layer 7 ever stay on (it cannot be reached in normal use: 44 is the key that holds
+        // layer 6). The trackball is vertical scroll only here, configured by the "zoom" node of &pointing_listener in
+        // snippets/input-listener/input-listener.overlay.
+        // Layer 7 must stay layer index 7: the number is written in zoom_hold (&mo 7) and in that overlay (layers = <7>).
+        // Only append new layers after this one; if a layer is ever inserted before it, change all three places.
+
+        zoom_layer {
+            bindings = <
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &to 0  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
             >;
         };
     };
