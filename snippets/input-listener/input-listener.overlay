@@ -1,4 +1,19 @@
 &pointing_listener {
     status = "okay";
     device = <&pointing_device>;
+
+    // Trackball zoom: active only while layer 7 is on (config/keymap.keymap: zoom_hold macro, held with Left Ctrl).
+    // A layer override REPLACES the listener's own processors (the X/Y inversion set by the shield overlay), so nothing
+    // here moves the pointer or inverts anything:
+    //   1. X is multiplied by 0 (no sideways scroll, no pointer movement),
+    //   2. Y is divided by 4 (zoom speed; remainders are kept, so slow rolls still add up),
+    //   3. Y becomes the scroll wheel. The raw sensor Y is the opposite of the pointer Y that the shield overlay corrects,
+    //      so a ball rolled up gives wheel "up" (+), which macOS Ctrl+scroll treats as zoom in.
+    // To reverse the direction, put <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT> first in the list
+    // (needs #include <dt-bindings/zmk/input_transform.h>, already included by the shield overlays).
+    // To change the speed, change the 4 (smaller = faster). The layer number must match zoom_layer in the keymap.
+    zoom {
+        layers = <7>;
+        input-processors = <&zip_x_scaler 0 1>, <&zip_y_scaler 1 4>, <&zip_xy_to_scroll_mapper>;
+    };
 };
